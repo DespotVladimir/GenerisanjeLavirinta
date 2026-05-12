@@ -1,4 +1,5 @@
 import GenerisanjeLavirinta (generisiLavirint,ispisiLavirint,generisiIspisi,nasumicnaCelija)
+import RjesavanjeLavirinta
 
 main :: IO()
 main = do 
@@ -10,5 +11,7 @@ main = do
     
     celija <- nasumicnaCelija l
     print $ celija
+
+    print $ poruka
     
     -- generisiIspisi 91 11 3
