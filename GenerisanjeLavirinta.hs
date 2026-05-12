@@ -1,4 +1,4 @@
-module GenerisanjeLavirinta(generisiLavirint,ispisiLavirint) where
+module GenerisanjeLavirinta(generisiLavirint,ispisiLavirint,generisiIspisi,nasumicnaCelija) where
 import qualified Data.Set as Set
 import System.Random (StdGen, newStdGen, randomR)
 
@@ -21,7 +21,8 @@ moguciSusjedi (x,y,z) lavirint (sirina,visina,dubina) moguceVertikalno =
     vertikalni   = [(x, y, z+2), (x, y, z-2)]
     kandidati    = if moguceVertikalno then horizontalni ++ vertikalni else horizontalni
     unutarDimenzija (nx, ny, nz) = nx > 0 && nx < sirina-1 && ny > 0 && ny < visina-1 && nz >= 0 && nz < dubina
-    
+        
+
 generisiLavirint :: Dimenzije -> IO Lavirint
 generisiLavirint (x,y,z) = 
     do
@@ -53,6 +54,13 @@ generisiHelper generator dimenzije (trenutnaCelija:stack) otvorene =
 nadjiSredinu :: Celija -> Celija -> Celija
 nadjiSredinu (x1,y1,z1) (x2,y2,z2) = ((x1+x2) `div` 2, (y1+y2) `div` 2, (z1+z2) `div` 2)
 
+nasumicnaCelija :: Lavirint -> IO Celija
+nasumicnaCelija lavirint = do
+    let lista = Set.toList lavirint
+    gen <- newStdGen
+    let (i, _) = randomR (0, length lista - 1) gen
+    return (lista !! i)
+
 ispisiLavirint :: Dimenzije -> Lavirint -> IO ()
 ispisiLavirint (s,v,d) lavirint = mapM_ prikaziNivo [x|x<-[0..(if even d then d*2 else d*2-1)],even x]
   where
@@ -69,3 +77,9 @@ ispisiLavirint (s,v,d) lavirint = mapM_ prikaziNivo [x|x<-[0..(if even d then d*
           | Set.member (x, y, z+1) lavirint = 'U' 
           | Set.member (x, y, z-1) lavirint = 'D'
           | otherwise = ' '
+
+generisiIspisi :: Int->Int->Int -> IO()
+generisiIspisi x y z = 
+    do
+        a <- generisiLavirint (x, y, z)
+        ispisiLavirint (x, y, z) a 
