@@ -1,4 +1,12 @@
-module GenerisanjeLavirinta(generisiLavirint,ispisiLavirint,generisiIspisi,nasumicnaCelija) where
+module GenerisanjeLavirinta
+    ( generisiLavirint
+    , ispisiLavirint
+    , generisiIspisi
+    , nasumicnaCelija
+    , Celija
+    , Lavirint
+    , Dimenzije
+    ) where 
 import qualified Data.Set as Set
 import System.Random (StdGen, newStdGen, randomR)
 

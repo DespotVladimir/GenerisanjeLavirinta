@@ -1,4 +1,5 @@
-import GenerisanjeLavirinta (generisiLavirint,ispisiLavirint,generisiIspisi,nasumicnaCelija)
+import qualified Data.Set as Set
+import GenerisanjeLavirinta
 import RjesavanjeLavirinta
 
 main :: IO()
@@ -7,11 +8,18 @@ main = do
     
     -- generisiLavirint dimenzije >>= ispisiLavirint dimenzije
     l <- generisiLavirint dimenzije
+
+    putStrLn "================================== LAVIRINT =================================="
     ispisiLavirint dimenzije l
     
-    celija <- nasumicnaCelija l
-    print $ celija
+    let start = (1,1,0)
+    kraj <- nasumicnaCelija l
 
-    print $ poruka
+    case rijesiLavirint l start kraj of
+        Nothing  -> putStrLn "Put nije pronadjen."
+        Just put -> do
+            putStrLn $ "\n================================== RJESENJE (od " ++ show start ++ " do " ++ show kraj ++ ") =================================="
+            ispisiRjesenje dimenzije l put
+
     
     -- generisiIspisi 91 11 3
